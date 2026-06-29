@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AnimalAlliance</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+body { background: #f0f7f2; }
+nav { background: #2d6a4f; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+nav h2 { color: white; }
+nav a { color: white; margin: 0 8px; text-decoration: none; font-size: 14px; }
+nav a:hover { text-decoration: underline; }
+section { padding: 40px 20px; max-width: 1000px; margin: auto; }
+h1 { text-align: center; color: #1b4332; margin-bottom: 10px; }
+h2 { color: #1b4332; text-align: center; margin-bottom: 20px; }
+p { text-align: center; color: #555; margin-bottom: 20px; }
+input { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+button { padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
+.green { background: #2d6a4f; color: white; width: 100%; margin-top: 8px; }
+.green:hover { background: #1b4332; }
+.msg { background: #d8f3dc; color: #1b4332; padding: 12px; border-radius: 6px; margin-top: 10px; display: none; }
+.form-box { background: white; padding: 24px; border-radius: 12px; max-width: 420px; margin: auto; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+.grid { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+.card { background: white; border-radius: 10px; width: 220px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+.card svg { width: 100%; height: 150px; display: block; }
+.card-body { padding: 12px; }
+.card-body h3 { font-size: 14px; color: #1b4332; margin-bottom: 4px; }
+.price { color: #2d6a4f; font-weight: bold; font-size: 16px; margin-bottom: 8px; }
+.card-body .row { display: flex; gap: 6px; }
+.card-body .row button { flex: 1; font-size: 12px; padding: 7px; }
+.buy { background: #2d6a4f; color: white; }
+.add { background: white; color: #2d6a4f; border: 1px solid #2d6a4f !important; }
+
+/* Login */
+#overlay { position: fixed; inset: 0; background: rgba(27,67,50,0.95); display: flex; align-items: center; justify-content: center; z-index: 99; }
+.login-box { background: white; padding: 36px; border-radius: 16px; width: 340px; text-align: center; }
+.login-box h2 { margin-bottom: 6px; color: #1b4332; }
+.login-box p { font-size: 13px; color: #888; margin-bottom: 20px; }
+.tabs { display: flex; background: #f0f7f3; border-radius: 8px; padding: 3px; margin-bottom: 18px; }
+.tab { flex: 1; padding: 8px; border: none; background: none; font-weight: 600; font-size: 13px; border-radius: 6px; cursor: pointer; color: #888; }
+.tab.on { background: #2d6a4f; color: white; }
+.err { background: #fee2e2; color: #991b1b; padding: 8px; border-radius: 6px; font-size: 13px; display: none; margin-bottom: 10px; }
+#reg { display: none; }
+#toast { position: fixed; bottom: 24px; right: 24px; background: #1b4332; color: white; padding: 12px 18px; border-radius: 10px; font-size: 13px; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 200; }
+</style>
+</head>
+<body>
+
+<div id="overlay">
+  <div class="login-box">
+    <div style="font-size:2.5rem">🐾</div>
+    <h2>AnimalAlliance</h2>
+    <p>Protecting animals, one paw at a time</p>
+    <div class="tabs">
+      <button class="tab on" onclick="tab('login')">Sign In</button>
+      <button class="tab" onclick="tab('reg')">Register</button>
+    </div>
+    <div class="err" id="err">Wrong credentials. Use <b>demo / demo123</b></div>
+    <div id="login">
+      <input id="u" placeholder="Username">
+      <input id="p" type="password" placeholder="Password">
+      <button class="green" onclick="login()">Sign In</button>
+    </div>
+    <div id="reg">
+      <input id="rn" placeholder="Full name">
+      <input id="re" placeholder="Email">
+      <input id="rp" type="password" placeholder="Password">
+      <button class="green" onclick="register()">Create Account</button>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <h2>🐾 AnimalAlliance</h2>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#donate">Donate</a>
+    <a href="#shop">Shop</a>
+    <a href="#volunteer">Volunteer</a>
+    <a href="#shelter">Shelter</a>
+    <a href="#cart" onclick="showCart()">🛒 Cart (<span id="cc">0</span>)</a>
+  </div>
+</nav>
+
+<section id="home">
+  <h1>Protect Animals Every Night 🐾</h1>
+  <p>Reflective bands and quality products to keep street animals safe after dark.</p>
+</section>
+
+<section id="donate">
+  <h2>💚 Donate</h2>
+  <div class="form-box">
+    <input id="dn" placeholder="Your name">
+    <div style="display:flex;gap:8px;margin:6px 0">
+      <button onclick="document.getElementById('da').value=100" style="flex:1;background:#f0f7f3;border:1px solid #ccc;">₹100</button>
+      <button onclick="document.getElementById('da').value=250" style="flex:1;background:#f0f7f3;border:1px solid #ccc;">₹250</button>
+      <button onclick="document.getElementById('da').value=500" style="flex:1;background:#f0f7f3;border:1px solid #ccc;">₹500</button>
+    </div>
+    <input id="da" type="number" placeholder="Amount (₹)">
+    <button class="green" onclick="donate()">Donate Now</button>
+    <div class="msg" id="dm"></div>
+  </div>
+</section>
+
+<section id="shop">
+  <h2>🛍️ Shop</h2>
+  <div class="grid">
+
+    <div class="card">
+      <svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+        <rect width="220" height="150" fill="#0d1b2a"/>
+        <circle cx="30" cy="15" r="1" fill="white" opacity="0.8"/><circle cx="100" cy="10" r="1.2" fill="white"/><circle cx="180" cy="20" r="1" fill="white" opacity="0.7"/>
+        <rect x="0" y="118" width="220" height="32" fill="#222"/>
+        <ellipse cx="110" cy="78" rx="40" ry="22" fill="#111"/><circle cx="142" cy="62" r="16" fill="#111"/>
+        <ellipse cx="135" cy="53" rx="6" ry="9" fill="#111"/><ellipse cx="148" cy="52" rx="6" ry="9" fill="#111"/>
+        <circle cx="137" cy="59" r="3" fill="#ffd700"/><circle cx="138" cy="58" r="1" fill="white"/>
+        <rect x="72" y="70" width="9" height="18" rx="4" fill="#111"/><rect x="86" y="70" width="9" height="18" rx="4" fill="#111"/>
+        <rect x="108" y="70" width="9" height="18" rx="4" fill="#111"/><rect x="122" y="70" width="9" height="18" rx="4" fill="#111"/>
+        <rect x="72" y="60" width="65" height="8" rx="4" fill="#00e5ff" opacity="0.95"/>
+        <rect x="72" y="60" width="65" height="4" rx="3" fill="white" opacity="0.35"/>
+        <text x="110" y="20" text-anchor="middle" font-size="9" fill="#00e5ff" font-weight="bold">BASIC BAND</text>
+      </svg>
+      <div class="card-body">
+        <h3>Basic Reflective Band</h3>
+        <div class="price">₹100</div>
+        <div class="row"><button class="buy">Buy Now</button><button class="add" data-n="Basic Band" data-p="100">+ Cart</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+        <rect width="220" height="150" fill="#0a0a1a"/>
+        <circle cx="50" cy="12" r="1" fill="white" opacity="0.8"/><circle cx="160" cy="18" r="1.2" fill="white"/><circle cx="200" cy="8" r="1" fill="white" opacity="0.7"/>
+        <rect x="0" y="118" width="220" height="32" fill="#111"/>
+        <ellipse cx="100" cy="80" rx="44" ry="24" fill="#0d0d20"/><circle cx="136" cy="62" r="18" fill="#0d0d20"/>
+        <polygon points="124,46 118,30 136,44" fill="#0d0d20"/><polygon points="148,46 156,30 138,44" fill="#0d0d20"/>
+        <ellipse cx="130" cy="60" rx="4" ry="5" fill="#ff6b35"/><ellipse cx="142" cy="60" rx="4" ry="5" fill="#ff6b35"/>
+        <ellipse cx="130" cy="60" rx="1.5" ry="4" fill="#111"/><ellipse cx="142" cy="60" rx="1.5" ry="4" fill="#111"/>
+        <rect x="58" y="72" width="80" height="9" rx="4" fill="#ff6b35" opacity="0.97"/>
+        <rect x="58" y="72" width="80" height="4" rx="3" fill="white" opacity="0.3"/>
+        <text x="110" y="20" text-anchor="middle" font-size="9" fill="#ff6b35" font-weight="bold">PREMIUM BAND</text>
+      </svg>
+      <div class="card-body">
+        <h3>Premium Reflective Band</h3>
+        <div class="price">₹250</div>
+        <div class="row"><button class="buy">Buy Now</button><button class="add" data-n="Premium Band" data-p="250">+ Cart</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+        <rect width="220" height="150" fill="#0d0d1f"/>
+        <circle cx="40" cy="14" r="1" fill="white"/><circle cx="170" cy="10" r="1.2" fill="white"/><circle cx="200" cy="22" r="1" fill="white" opacity="0.7"/>
+        <circle cx="185" cy="25" r="12" stroke="#7c3aed" stroke-width="1" fill="none" opacity="0.5"/>
+        <circle cx="185" cy="25" r="20" stroke="#7c3aed" stroke-width="0.8" fill="none" opacity="0.3"/>
+        <circle cx="185" cy="25" r="4" fill="#7c3aed" opacity="0.9"/>
+        <rect x="0" y="118" width="220" height="32" fill="#111"/>
+        <ellipse cx="95" cy="80" rx="46" ry="24" fill="#0d0d1f"/><circle cx="132" cy="60" r="18" fill="#0d0d1f"/>
+        <ellipse cx="125" cy="50" rx="6" ry="10" fill="#0d0d1f"/><ellipse cx="140" cy="49" rx="6" ry="10" fill="#0d0d1f"/>
+        <circle cx="126" cy="57" r="3.5" fill="#7c3aed"/>
+        <rect x="52" y="72" width="84" height="9" rx="4" fill="#7c3aed"/>
+        <rect x="68" y="69" width="16" height="12" rx="3" fill="#4c1d95"/>
+        <circle cx="76" cy="75" r="3" fill="#00e5ff" opacity="0.9"/>
+        <text x="95" y="20" text-anchor="middle" font-size="9" fill="#7c3aed" font-weight="bold">GPS BAND</text>
+      </svg>
+      <div class="card-body">
+        <h3>Band with GPS</h3>
+        <div class="price">₹500</div>
+        <div class="row"><button class="buy">Buy Now</button><button class="add" data-n="GPS Band" data-p="500">+ Cart</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+        <rect width="220" height="150" fill="#fef3c7"/>
+        <rect x="45" y="20" width="80" height="115" rx="8" fill="#b45309"/>
+        <rect x="52" y="28" width="66" height="80" rx="6" fill="#d97706" opacity="0.3"/>
+        <circle cx="85" cy="78" r="14" fill="#fef3c7" opacity="0.9"/>
+        <circle cx="76" cy="65" r="6" fill="#fef3c7" opacity="0.9"/>
+        <circle cx="85" cy="62" r="6" fill="#fef3c7" opacity="0.9"/>
+        <circle cx="94" cy="65" r="6" fill="#fef3c7" opacity="0.9"/>
+        <text x="85" y="46" text-anchor="middle" font-size="11" font-weight="bold" fill="white">DOG FOOD</text>
+        <text x="85" y="122" text-anchor="middle" font-size="9" fill="#fef3c7">1 kg</text>
+        <ellipse cx="170" cy="130" rx="38" ry="12" fill="#f59e0b"/>
+        <ellipse cx="170" cy="122" rx="38" ry="12" fill="#d97706"/>
+        <ellipse cx="170" cy="118" rx="32" ry="9" fill="#78350f"/>
+        <circle cx="162" cy="116" r="4" fill="#92400e"/><circle cx="172" cy="114" r="4" fill="#a16207"/><circle cx="180" cy="117" r="4" fill="#92400e"/>
+        <circle cx="175" cy="60" r="22" fill="#d97706"/>
+        <circle cx="175" cy="60" r="17" fill="#f59e0b"/>
+        <ellipse cx="166" cy="46" rx="6" ry="10" fill="#d97706"/><ellipse cx="184" cy="45" rx="6" ry="10" fill="#d97706"/>
+        <circle cx="169" cy="57" r="3" fill="#1a0a00"/><circle cx="181" cy="57" r="3" fill="#1a0a00"/>
+        <ellipse cx="175" cy="68" rx="8" ry="5" fill="#b45309"/>
+        <ellipse cx="175" cy="72" rx="4" ry="6" fill="#f87171"/>
+      </svg>
+      <div class="card-body">
+        <h3>Dog Food (1kg)</h3>
+        <div class="price">₹300</div>
+        <div class="row"><button class="buy">Buy Now</button><button class="add" data-n="Dog Food" data-p="300">+ Cart</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+        <rect width="220" height="150" fill="#fce7f3"/>
+        <rect x="45" y="20" width="80" height="115" rx="8" fill="#9d174d"/>
+        <rect x="52" y="28" width="66" height="80" rx="6" fill="#be185d" opacity="0.25"/>
+        <ellipse cx="85" cy="75" rx="18" ry="9" fill="#fce7f3" opacity="0.85"/>
+        <polygon points="103,75 112,68 112,82" fill="#fce7f3" opacity="0.85"/>
+        <circle cx="78" cy="72" r="2.5" fill="#9d174d" opacity="0.5"/>
+        <text x="85" y="46" text-anchor="middle" font-size="11" font-weight="bold" fill="white">CAT FOOD</text>
+        <text x="85" y="122" text-anchor="middle" font-size="9" fill="#fce7f3">1 kg</text>
+        <ellipse cx="168" cy="130" rx="38" ry="12" fill="#ec4899"/>
+        <ellipse cx="168" cy="122" rx="38" ry="12" fill="#be185d"/>
+        <ellipse cx="168" cy="118" rx="32" ry="9" fill="#831843"/>
+        <ellipse cx="168" cy="116" rx="24" ry="6" fill="#9a3412" opacity="0.7"/>
+        <circle cx="175" cy="55" r="20" fill="#be185d"/>
+        <circle cx="175" cy="55" r="16" fill="#ec4899"/>
+        <polygon points="164,40 158,26 174,38" fill="#be185d"/>
+        <polygon points="186,40 194,26 177,38" fill="#be185d"/>
+        <ellipse cx="169" cy="53" rx="4" ry="5" fill="#fbbf24"/><ellipse cx="181" cy="53" rx="4" ry="5" fill="#fbbf24"/>
+        <ellipse cx="169" cy="53" rx="1.5" ry="4" fill="#111"/><ellipse cx="181" cy="53" rx="1.5" ry="4" fill="#111"/>
+        <line x1="185" y1="59" x2="205" y2="56" stroke="white" stroke-width="0.8"/>
+        <line x1="185" y1="62" x2="207" y2="62" stroke="white" stroke-width="0.8"/>
+      </svg>
+      <div class="card-body">
+        <h3>Cat Food (1kg)</h3>
+        <div class="price">₹250</div>
+        <div class="row"><button class="buy">Buy Now</button><button class="add" data-n="Cat Food" data-p="250">+ Cart</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+        <rect width="220" height="150" fill="#ecfdf5"/>
+        <rect x="45" y="20" width="80" height="115" rx="8" fill="#065f46"/>
+        <circle cx="85" cy="80" rx="16" r="16" fill="#fde68a" opacity="0.9"/>
+        <circle cx="85" cy="80" r="9" fill="#ca8a04"/>
+        <ellipse cx="85" cy="62" rx="4" ry="8" fill="#fde68a" opacity="0.85"/>
+        <ellipse cx="85" cy="98" rx="4" ry="8" fill="#fde68a" opacity="0.85"/>
+        <ellipse cx="67" cy="80" rx="8" ry="4" fill="#fde68a" opacity="0.85"/>
+        <ellipse cx="103" cy="80" rx="8" ry="4" fill="#fde68a" opacity="0.85"/>
+        <text x="85" y="44" text-anchor="middle" font-size="10" font-weight="bold" fill="white">BIRD FOOD</text>
+        <text x="85" y="122" text-anchor="middle" font-size="9" fill="#d1fae5">500 g</text>
+        <rect x="145" y="100" width="70" height="6" rx="3" fill="#6b3a1f"/>
+        <ellipse cx="168" cy="85" rx="14" ry="10" fill="#059669"/>
+        <circle cx="178" cy="77" r="8" fill="#059669"/>
+        <polygon points="184,76 196,74 184,82" fill="#fbbf24"/>
+        <circle cx="181" cy="74" r="2" fill="#111"/>
+        <ellipse cx="198" cy="82" rx="12" ry="9" fill="#7c3aed"/>
+        <circle cx="207" cy="75" r="8" fill="#7c3aed"/>
+        <polygon points="213,74 220,72 213,80" fill="#fbbf24"/>
+        <circle cx="210" cy="72" r="2" fill="#111"/>
+      </svg>
+      <div class="card-body">
+        <h3>Bird Food (500g)</h3>
+        <div class="price">₹150</div>
+        <div class="row"><button class="buy">Buy Now</button><button class="add" data-n="Bird Food" data-p="150">+ Cart</button></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="volunteer">
+  <h2>🤝 Volunteer</h2>
+  <div class="form-box">
+    <input id="vn" placeholder="Your name"><input id="vt" placeholder="Task description"><input id="vh" type="number" placeholder="Hours worked">
+    <button class="green" onclick="volunteer()">Track Hours</button>
+    <div class="msg" id="vm"></div>
+  </div>
+</section>
+
+<section id="shelter">
+  <h2>🏠 Shelter Management</h2>
+  <div class="form-box">
+    <input id="an" placeholder="Animal name"><input id="at" placeholder="Animal type"><input id="as" placeholder="Adopted? Yes/No"><input id="sd" type="number" placeholder="Donation (₹)">
+    <button class="green" onclick="shelter()">Add Animal</button>
+    <div class="msg" id="sm"></div>
+  </div>
+</section>
+
+<section id="cart" style="display:none">
+  <div class="form-box" style="max-width:600px">
+    <h2 style="margin-bottom:16px">🛒 Your Cart</h2>
+    <div id="cl"></div>
+    <input id="addr" placeholder="Delivery address" style="margin-top:12px">
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="green" style="flex:2" onclick="order()">Place Order</button>
+      <button onclick="clearCart()" style="flex:1;background:#fee2e2;color:#991b1b;border:none">Clear</button>
+    </div>
+  </div>
+</section>
+
+<div id="toast"></div>
+
+<script>
+var cart=[], timer;
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.opacity=1;clearTimeout(timer);timer=setTimeout(function(){t.style.opacity=0},3000);}
+function tab(t){document.getElementById('login').style.display=t==='login'?'block':'none';document.getElementById('reg').style.display=t==='reg'?'block':'none';document.querySelectorAll('.tab').forEach(function(b,i){b.classList.toggle('on',(i===0&&t==='login')||(i===1&&t==='reg'));});document.getElementById('err').style.display='none';}
+function login(){if(document.getElementById('u').value==='demo'&&document.getElementById('p').value==='demo123'){document.getElementById('overlay').style.display='none';}else{document.getElementById('err').style.display='block';}}
+function register(){var n=document.getElementById('rn').value;if(!n)return alert('Fill all fields');document.getElementById('overlay').style.display='none';toast('Welcome, '+n+'!');}
+document.querySelectorAll('.add').forEach(function(b){b.addEventListener('click',function(){cart.push({n:b.dataset.n,p:+b.dataset.p});document.getElementById('cc').textContent=cart.length;toast(b.dataset.n+' added to cart!');});});
+function showCart(){document.querySelectorAll('section').forEach(function(s){s.style.display=s.id==='cart'?'block':'none';});renderCart();}
+function renderCart(){var el=document.getElementById('cl');if(!cart.length){el.innerHTML='<p style="color:#888;padding:10px 0">Cart is empty</p>';return;}var h='',t=0;cart.forEach(function(i,x){t+=i.p;h+='<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee"><span>'+i.n+'</span><span style="display:flex;gap:8px;align-items:center"><b style="color:#2d6a4f">₹'+i.p+'</b><button onclick="rm('+x+')" style="background:#fee2e2;color:#991b1b;border:none;padding:2px 8px;border-radius:4px;cursor:pointer">✕</button></span></div>';});el.innerHTML=h+'<div style="text-align:right;font-weight:bold;margin-top:10px;color:#1b4332">Total: ₹'+t+'</div>';}
+function rm(i){cart.splice(i,1);document.getElementById('cc').textContent=cart.length;renderCart();}
+function clearCart(){cart=[];document.getElementById('cc').textContent=0;renderCart();}
+function order(){var a=document.getElementById('addr').value;if(!a)return toast('Enter delivery address');toast('Order placed for '+cart.length+' item(s)!');clearCart();document.getElementById('addr').value='';}
+function donate(){var n=document.getElementById('dn').value,a=document.getElementById('da').value;if(!n||!a)return toast('Fill all fields');var m=document.getElementById('dm');m.textContent='Thank you '+n+'! Donated ₹'+a+' 💚';m.style.display='block';document.getElementById('dn').value='';document.getElementById('da').value='';}
+function volunteer(){var n=document.getElementById('vn').value,t=document.getElementById('vt').value,h=document.getElementById('vh').value;if(!n||!t||!h)return toast('Fill all fields');var m=document.getElementById('vm');m.textContent='Thanks '+n+'! '+h+' hour(s) on "'+t+'" logged.';m.style.display='block';document.getElementById('vn').value='';document.getElementById('vt').value='';document.getElementById('vh').value='';}
+function shelter(){var n=document.getElementById('an').value,t=document.getElementById('at').value,a=document.getElementById('as').value,d=document.getElementById('sd').value;if(!n||!t||!a||!d)return toast('Fill all fields');var m=document.getElementById('sm');m.textContent=n+' ('+t+') | Adopted: '+a+' | Donation: ₹'+d;m.style.display='block';document.getElementById('an').value='';document.getElementById('at').value='';document.getElementById('as').value='';document.getElementById('sd').value='';}
+document.querySelectorAll('nav a[href^="#"]').forEach(function(a){if(a.getAttribute('onclick'))return;a.addEventListener('click',function(e){e.preventDefault();var id=a.getAttribute('href').slice(1);document.querySelectorAll('section').forEach(function(s){s.style.display=s.id==='cart'?'none':'';});var t=document.getElementById(id);if(t)t.scrollIntoView({behavior:'smooth'});});});
+</script>
+</body>
+</html>
